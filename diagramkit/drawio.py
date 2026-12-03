@@ -48,6 +48,7 @@ def convert_scene(ex: dict) -> str:
                       height=str(round(h, 1)), **{"as": "geometry"})
 
     nodes = {}  # id -> (x, y, w, h): arrow attachment targets
+    zones = {}  # zone frames: arrow targets after the boxes (an edge may end on a zone border)
     # z-order follows the scene order, except that edges go last-but-text so they sit above frames and boxes
     for e in els:
         if e["type"] != "rectangle":
@@ -59,13 +60,20 @@ def convert_scene(ex: dict) -> str:
         if i.startswith("g-"):
             gl = texts.get("gl-" + i[2:])
             color = gl["strokeColor"] if gl else e["strokeColor"]
-            vertex(i, e["x"], e["y"], e["width"], e["height"], _html(gl["text"]) if gl else "",
-                   _style({"rounded": 1, "arcSize": 3, "whiteSpace": "wrap", "html": 1, "fillColor": "none",
-                           "strokeColor": e["strokeColor"], "strokeWidth": 2, "dashed": 1, "dashPattern": "8 6",
-                           "verticalAlign": "top", "align": "left", "spacingLeft": 14, "spacingTop": 4,
-                           "fontSize": gl["fontSize"] if gl else 15, "fontColor": color, "container": 0}))
+            filled = e["backgroundColor"] != "transparent"
+            d = {"rounded": 1, "arcSize": 3, "whiteSpace": "wrap", "html": 1,
+                 "fillColor": e["backgroundColor"] if filled else "none", "strokeColor": e["strokeColor"], "strokeWidth": 2,
+                 "verticalAlign": "top", "align": gl["textAlign"] if gl else "left", "spacingLeft": 14, "spacingTop": 4,
+                 "fontSize": gl["fontSize"] if gl else 15, "fontColor": color, "container": 0}
+            if dashed:
+                d.update({"dashed": 1, "dashPattern": "8 6"})
+            if gl and (gl.get("customData") or {}).get("bold"):
+                d["fontStyle"] = 1
+            vertex(i, e["x"], e["y"], e["width"], e["height"], _html(gl["text"]) if gl else "", _style(d))
+            zones[i] = (e["x"], e["y"], e["width"], e["height"])
             continue
         t = node_text.get(i)
+        cd = e.get("customData") or {}
         has_fill = e["backgroundColor"] != "transparent"
         d = {"rounded": 1 if e.get("roundness") else 0, "arcSize": 12, "whiteSpace": "wrap", "html": 1,
              "fillColor": e["backgroundColor"] if has_fill else "none",
@@ -73,14 +81,29 @@ def convert_scene(ex: dict) -> str:
              "strokeWidth": e["strokeWidth"]}
         if dashed:
             d["dashed"] = 1
-        if t:
+        value = ""
+        if cd.get("title") is not None:  # node with a description or a vertical bar: one html label on the box
+            d.update({"fontSize": cd.get("font", 13), "fontColor": cd.get("color", "#1e1e1e")})
+            if cd.get("spacingLeft"):
+                d["spacingLeft"] = cd["spacingLeft"]
+            value = f"<b>{_html(cd['title'])}</b>"
+            if cd.get("vertical"):
+                d["horizontal"] = 0
+            elif cd.get("desc"):
+                value += (f'<br><font style="font-size:{cd.get("desc_font", 11)}px" color="{cd.get("desc_color", "#475569")}">'
+                          f"{_html(cd['desc'])}</font>")
+            nodes[i] = (e["x"], e["y"], e["width"], e["height"])
+        elif t:
             d.update({"fontSize": t["fontSize"], "fontColor": t["strokeColor"]})
+            if (t.get("customData") or {}).get("bold"):
+                d["fontStyle"] = 1
             if t["textAlign"] != "center":
                 d.update({"align": t["textAlign"], "spacingLeft": 10, "spacingRight": 10})
             if ("img-" + i[2:]) in by_id:
                 d["spacingLeft"] = round(t["x"] - e["x"])
             nodes[i] = (e["x"], e["y"], e["width"], e["height"])
-        vertex(i, e["x"], e["y"], e["width"], e["height"], _html(t["text"]) if t else "", _style(d))
+            value = _html(t["text"])
+        vertex(i, e["x"], e["y"], e["width"], e["height"], value, _style(d))
     for e in els:  # icons
         if e["type"] == "image":
             f = files.get(e["fileId"])
@@ -97,6 +120,11 @@ def convert_scene(ex: dict) -> str:
             in_x = x - TOL <= px <= x + w + TOL
             in_y = y - TOL <= py <= y + h + TOL
             if (on_x and in_y) or (on_y and in_x):
+                return nid, (x, y, w, h)
+        for nid, (x, y, w, h) in zones.items():
+            on_x = abs(px - x) <= TOL or abs(px - (x + w)) <= TOL
+            on_y = abs(py - y) <= TOL or abs(py - (y + h)) <= TOL
+            if (on_x and y - TOL <= py <= y + h + TOL) or (on_y and x - TOL <= px <= x + w + TOL):
                 return nid, (x, y, w, h)
         return None, None
 
@@ -139,10 +167,22 @@ def convert_scene(ex: dict) -> str:
             for x, y in pts[1:-1]:
                 ET.SubElement(arr, "mxPoint", x=str(round(x, 1)), y=str(round(y, 1)))
     for e in els:  # free text: title, subtitle, divider/legend labels, edge labels
-        if e["type"] != "text" or e.get("containerId") or e["id"].startswith("gl-"):
+        cd = e.get("customData") or {}
+        if e["type"] != "text" or e.get("containerId") or e["id"].startswith("gl-") or cd.get("in_node"):
             continue
         d = {"text": "", "html": 1, "whiteSpace": "wrap", "fontSize": e["fontSize"], "fontColor": e["strokeColor"],
              "align": e["textAlign"], "verticalAlign": "middle"}
+        if cd.get("bold"):
+            d["fontStyle"] = 1
+        if cd.get("rich"):  # bold runs: build the html by hand, newline -> <br>
+            t, parts, a = e["text"], [], 0
+            for s0, s1 in cd["rich"]:
+                parts += [_html(t[a:s0]), "<b>", _html(t[s0:s1]), "</b>"]
+                a = s1
+            parts.append(_html(t[a:]))
+            d["verticalAlign"] = "top"
+            vertex(e["id"], e["x"], e["y"], e["width"], e["height"], "".join(parts), _style(d))
+            continue
         if e["id"].startswith("el-"):
             lb = by_id.get("lb-" + e["id"][3:])
             d["labelBackgroundColor"] = lb["backgroundColor"] if lb else bg

@@ -51,7 +51,10 @@ def _convert(a) -> int:
                         "re-render from the original spec with --orientation instead")
     mod = importlib.import_module(f".{src['kind']}", __package__)
     base = p.stem + "-" + a.orientation
-    d = mod.build(src["spec"], a.name or base, theme=a.theme, base_dir=src.get("base_dir", "."), orientation=a.orientation)
+    bdir = Path(src.get("base_dir", "."))
+    if not bdir.is_absolute():  # relative to the .excalidraw file (diagramkit >= 0.5)
+        bdir = p.resolve().parent / bdir
+    d = mod.build(src["spec"], a.name or base, theme=a.theme, base_dir=bdir, orientation=a.orientation)
     return _emit(d, a)
 
 

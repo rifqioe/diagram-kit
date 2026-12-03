@@ -107,6 +107,43 @@ edges:
 legend: {blue: "Existing", green: "New"}   # optional; or a list of {color, label, dashed}
 ```
 
+### Dense, document-style HLDs
+
+For tender or design documents where every box carries a short description, zones hold zones, and the page has column
+titles and text panels. Full example: [`examples/family-wifi-hld.yaml`](examples/family-wifi-hld.yaml).
+
+```yaml
+headers:                                   # dark bands above the zones
+  - {label: Channels, zones: [channels]}
+zones:
+  - {id: channels, label: Channels, frame: false}
+  - {id: zone_a, parent: channels, label: "Zone A - Parent device", color: blue}        # zone inside a zone
+  - {id: app, parent: zone_a, label: "Host App (existing)", desc: "login & session",    # a box that holds boxes
+     fill: true, align: center, color: blue}
+  - {id: core, label: "Zone C - Platform", note: "Cloud-hosted", cols: 3, color: green}  # note: right of the header
+  - {id: stores, parent: core, label: "Data stores", frame: label, row: 3, col: 1, colspan: 2, color: purple}
+nodes:
+  - {id: mini, zone: app, label: "Miniapp", desc: "pairing, policy, reports", dashed: true, color: green}
+  - {id: gw, zone: core, label: "API GATEWAY", vertical: true, solid: true, row: 0, col: 0, rowspan: 4}
+  - {id: policy, zone: core, label: "Policy Management", desc: "app, time and web policies"}
+edges:
+  - "mini->gw: token"
+  - "gw->stores"                           # an edge may end on a zone border
+panels:                                    # text boxes under the diagram
+  - {title: Security controls, color: gray, text: ["**Parent:** token validated at the gateway."]}
+  - {title: Assumptions, color: yellow, weight: 1.3, text: ["**1. Sync:** self-hosted, data stays in region."]}
+```
+
+- `desc`: small text under a bold title; it wraps to the box width.
+- `rowspan` / `colspan`: for nodes and child zones. `vertical: true` turns the text 90 degrees (bars); `solid: true` fills the
+  box with its stroke color and writes white text.
+- `parent`: nests a zone in a cell of its parent's grid. `fill: true` draws it as a solid filled box; `frame: label` shows only
+  its caption; `desc` and `note` add a description under and a bold note right of the zone title.
+- In `.drawio` a described node is one box with an HTML label (bold title + small description), vertical bars use draw.io's
+  vertical text, and panel text keeps its bold runs. Excalidraw has no bold, so the `.excalidraw` shows the same text unbolded.
+
+![dense hld](examples/out/family-wifi-hld.png)
+
 - Zones without `row`/`col` flow left to right, top to bottom. Nodes without `row`/`col` flow inside their zone
   (`cols` columns). `colspan` makes a node span several columns.
 - Colors: palette name, `"#rrggbb"` (fill is derived) or `[fill, stroke]`.
@@ -155,7 +192,7 @@ Formats: svg, png, jpg. A missing or unreachable icon only produces a warning.
 
 ## Examples
 
-`examples/` has two sequence specs (YAML and JSON) and one HLD spec. Rendered outputs are in `examples/out/`.
+`examples/` has two sequence specs (YAML and JSON) and two HLD specs (a compact one and a dense, document-style one). Rendered outputs are in `examples/out/`.
 
 ![checkout hld](examples/out/checkout-hld.png)
 

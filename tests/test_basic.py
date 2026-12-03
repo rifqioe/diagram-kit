@@ -299,3 +299,68 @@ def test_run_py_works_without_install(tmp_path):
                         "-o", str(tmp_path), "-f", "excalidraw,svg,drawio"], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     assert (tmp_path / "checkout-sequence.drawio").is_file()
+
+
+def _dense():
+    return hld.build(load_spec(EX / "family-wifi-hld.yaml"), "t", base_dir=EX)
+
+
+def test_dense_example_renders_clean():
+    d = _dense()
+    assert d.warnings == []
+    assert drawio.validate(drawio.convert_scene(d.scene())) == []
+
+
+def test_nested_zones_sit_inside_their_parent():
+    d = _dense()
+    r = {e["id"]: e for e in d.elements if e["type"] == "rectangle"}
+    inner, outer = r["g-carrier_app"], r["g-parent_ch"]
+    assert outer["x"] < inner["x"] and inner["x"] + inner["width"] < outer["x"] + outer["width"]
+    assert outer["y"] < inner["y"] and inner["y"] + inner["height"] < outer["y"] + outer["height"]
+    mini = r["n-miniapp"]
+    assert inner["x"] < mini["x"] and mini["y"] + mini["height"] < inner["y"] + inner["height"]
+    assert inner["backgroundColor"] != "transparent"  # fill: true
+
+
+def test_rowspan_vertical_bar_is_tall_and_rotated():
+    d = _dense()
+    by = {e["id"]: e for e in d.elements}
+    bar, policy = by["n-gateway"], by["n-policy"]
+    assert bar["height"] > 4 * policy["height"] and bar["width"] < 60
+    assert abs(by["t-gateway"]["angle"] - 1.5 * 3.141592653589793) < 1e-6
+    svg = to_svg(d)
+    assert "rotate(270.0" in svg
+
+
+def test_desc_headers_panels_notes():
+    d = _dense()
+    by = {e["id"]: e for e in d.elements}
+    assert by["t-policy"]["customData"]["bold"] and by["d-policy"]["fontSize"] < by["t-policy"]["fontSize"]
+    assert by["hdt-0"]["text"] == "Users" and by["hd-0"]["y"] < by["n-parent"]["y"]
+    assert by["gn-platform"]["text"] == "Cloud-hosted, local region"
+    body = by["pnb-0"]
+    s0, s1 = body["customData"]["rich"][0]
+    assert body["text"][s0:s1] == "Parent:"
+    svg = to_svg(d)
+    assert '<tspan font-weight="bold">Parent:</tspan>' in svg
+    xml = drawio.convert_scene(d.scene())
+    assert "horizontal=0" in xml and "&lt;b&gt;Parent:&lt;/b&gt;" in xml
+
+
+def test_edge_to_zone_attaches_to_its_border(tmp_path):
+    spec = {"zones": [{"id": "a"}, {"id": "b"}], "nodes": [{"id": "x", "zone": "a", "label": "X"},
+            {"id": "y", "zone": "b", "label": "Y"}], "edges": ["x->b"], "icons": "none"}
+    d = hld.build(spec, "t")
+    assert d.warnings == []
+    g = next(e for e in d.elements if e["id"] == "g-b")
+    end = d.elements[[e["id"] for e in d.elements].index("e-0")]
+    ex = end["x"] + end["points"][-1][0]
+    assert abs(ex - g["x"]) < 1 or abs(ex - (g["x"] + g["width"])) < 1
+
+
+def test_bad_parent_and_header_zone():
+    with pytest.raises(SpecError, match="unknown parent"):
+        hld.build({"zones": [{"id": "a", "parent": "zz"}], "nodes": []}, "t")
+    with pytest.raises(SpecError, match="headers"):
+        hld.build({"zones": [{"id": "a"}], "nodes": [{"id": "n", "zone": "a", "label": "N"}],
+                   "headers": [{"label": "H", "zones": ["nope"]}]}, "t")

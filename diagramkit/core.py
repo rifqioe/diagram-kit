@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import math
 import mimetypes
 import os
 import re
@@ -134,6 +135,71 @@ def block_width(text: str, fs: float) -> float:
     return max(text_width(l, fs) for l in text.split("\n"))
 
 
+_BOLD = re.compile(r"\*\*(.+?)\*\*", re.S)
+
+
+def parse_rich(s: str) -> tuple[str, list]:
+    """'**Lead:** rest' -> ('Lead: rest', [(0, 5)]): plain text plus bold character ranges."""
+    plain, ranges, pos = [], [], 0
+    for m in _BOLD.finditer(s):
+        plain.append(s[pos:m.start()])
+        start = sum(len(x) for x in plain)
+        plain.append(m.group(1))
+        ranges.append((start, start + len(m.group(1))))
+        pos = m.end()
+    plain.append(s[pos:])
+    return "".join(plain), ranges
+
+
+def wrap_spans(text: str, fs: float, maxw: float, bold: list | None = None) -> list:
+    """Greedy word wrap; returns the (start, end) character offsets of each line. Explicit newlines are kept.
+    Bold characters count 8% wider."""
+    bold = bold or []
+
+    def width(a, b):
+        w = text_width(text[a:b], fs)
+        for s0, s1 in bold:
+            lo, hi = max(a, s0), min(b, s1)
+            if hi > lo:
+                w += 0.08 * text_width(text[lo:hi], fs)
+        return w
+
+    out, start = [], 0
+    for para in text.split("\n"):
+        words = [m.span() for m in re.finditer(r"\S+", para)]
+        if not words:
+            out.append((start, start))
+        else:
+            ls, le = words[0]
+            for ws, we in words[1:]:
+                if width(start + ls, start + we) > maxw:
+                    out.append((start + ls, start + le))
+                    ls = ws
+                le = we
+            out.append((start + ls, start + le))
+        start += len(para) + 1
+    return out
+
+
+def wrap_words(text: str, fs: float, maxw: float) -> str:
+    return "\n".join(text[a:b] for a, b in wrap_spans(text, fs, maxw))
+
+
+def wrap_rich(src: str, fs: float, maxw: float) -> tuple[str, list]:
+    """Wrap '**bold** text' to a width: returns (wrapped plain text, bold ranges over the wrapped text)."""
+    plain, bold = parse_rich(src)
+    spans = wrap_spans(plain, fs, maxw, bold)
+    out, ranges, off = [], [], 0
+    for a, b in spans:
+        for s0, s1 in bold:
+            lo, hi = max(a, s0), min(b, s1)
+            if hi > lo:
+                ranges.append((off + lo - a, off + hi - a))
+        out.append(plain[a:b])
+        off += b - a + 1
+    return "\n".join(out), ranges
+
+
 # --------------------------------------------------------------------------- element builders
 def base(t, i, x, y, w, h, **kw):
     e = dict(type=t, id=i, x=x, y=y, width=w, height=h, angle=0, strokeColor="#1e1e1e", backgroundColor="transparent",
@@ -144,12 +210,23 @@ def base(t, i, x, y, w, h, **kw):
     return e
 
 
-def text_el(i, x, y, text, fs, color="#1e1e1e", align="center", container=None, w=None, h=None):
-    w = w if w is not None else block_width(text, fs) + 4
+def text_el(i, x, y, text, fs, color="#1e1e1e", align="center", container=None, w=None, h=None, bold=False, angle=0.0,
+            rich=None, extra=None):
+    """Text element. `bold` and `rich` (bold ranges over `text`, see wrap_rich) go in customData: Excalidraw has no
+    bold, the SVG and draw.io writers use it. `angle` is in radians, clockwise (Excalidraw convention)."""
+    w = w if w is not None else block_width(text, fs) * (1.08 if bold else 1) + 4
     h = h if h is not None else len(text.split("\n")) * fs * 1.25
-    return base("text", i, x, y, w, h, text=text, fontSize=fs, fontFamily=2, textAlign=align,
-                verticalAlign="middle" if container else "top", containerId=container, originalText=text,
-                autoResize=True, lineHeight=1.25, strokeColor=color)
+    e = base("text", i, x, y, w, h, text=text, fontSize=fs, fontFamily=2, textAlign=align,
+             verticalAlign="middle" if container else "top", containerId=container, originalText=text,
+             autoResize=True, lineHeight=1.25, strokeColor=color, angle=angle)
+    cd = dict(extra or {})
+    if bold:
+        cd["bold"] = True
+    if rich:
+        cd["rich"] = [list(r) for r in rich]
+    if cd:
+        e["customData"] = cd
+    return e
 
 
 def box_with_text(nid, x, y, w, h, label, fill, stroke, *, fs=13, text_color="#1e1e1e", stroke_w=2, dashed=False,
@@ -280,7 +357,8 @@ def to_svg(d: Diagram) -> str:
                 o.append(f'<image x="{e["x"]:.1f}" y="{e["y"]:.1f}" width="{e["width"]:.1f}" height="{e["height"]:.1f}" '
                          f'preserveAspectRatio="xMidYMid meet" href="{f["dataURL"]}" xlink:href="{f["dataURL"]}"/>')
         elif t == "text":
-            lines = e["text"].split("\n")
+            text = e["text"]
+            lines = text.split("\n")
             fs = e["fontSize"]
             lh = fs * 1.25
             al = e["textAlign"]
@@ -290,9 +368,27 @@ def to_svg(d: Diagram) -> str:
                 y0 = e["y"] + (e["height"] - len(lines) * lh) / 2 + fs * 0.95
             else:
                 y0 = e["y"] + fs * 0.95
-            ts = "".join(f'<tspan x="{ax:.1f}" dy="{0 if i == 0 else lh:.1f}">{escape(l)}</tspan>' for i, l in enumerate(lines))
+            cd = e.get("customData") or {}
+            rich = cd.get("rich") or []
+            ts, off = [], 0
+            for i, l in enumerate(lines):
+                parts, a = [], off
+                for s0, s1 in rich:  # bold runs inside this line
+                    lo, hi = max(s0, a), min(s1, off + len(l))
+                    if hi > lo:
+                        parts.append(escape(text[a:lo]))
+                        parts.append(f'<tspan font-weight="bold">{escape(text[lo:hi])}</tspan>')
+                        a = hi
+                parts.append(escape(text[a:off + len(l)]))
+                ts.append(f'<tspan x="{ax:.1f}" dy="{0 if i == 0 else lh:.1f}">{"".join(parts)}</tspan>')
+                off += len(l) + 1
+            weight = ' font-weight="bold"' if cd.get("bold") else ""
+            rot = ""
+            if e.get("angle"):
+                cx, cy = e["x"] + e["width"] / 2, e["y"] + e["height"] / 2
+                rot = f' transform="rotate({math.degrees(e["angle"]):.1f} {cx:.1f} {cy:.1f})"'
             o.append(f'<text y="{y0:.1f}" font-family="{FONT_STACK}" font-size="{fs}" fill="{e["strokeColor"]}" '
-                     f'text-anchor="{anchor}">{ts}</text>')
+                     f'text-anchor="{anchor}"{weight}{rot}>{"".join(ts)}</text>')
     o.append("</svg>")
     return "\n".join(o)
 
@@ -349,7 +445,14 @@ def write_outputs(d: Diagram, outdir: str | Path, formats=ALL_FORMATS, scale: fl
     svg = None
     if "excalidraw" in formats:
         p = out / f"{d.name}.excalidraw"
-        p.write_text(json.dumps(scene), encoding="utf-8")
+        ex = scene
+        if d.source and d.source.get("base_dir"):  # store the spec folder relative to the file: no local paths in shared files
+            try:
+                rel = os.path.relpath(d.source["base_dir"], out.resolve()).replace(os.sep, "/")
+            except ValueError:  # another drive on Windows
+                rel = d.source["base_dir"]
+            ex = {**scene, "diagramkit": {**d.source, "base_dir": rel}}
+        p.write_text(json.dumps(ex), encoding="utf-8")
         written.append(p)
     if "svg" in formats or "png" in formats:
         svg = to_svg(d)

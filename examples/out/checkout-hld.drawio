@@ -5,19 +5,19 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="g-clients" value="Zone A - Clients" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2563eb;strokeWidth=2;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#2563eb;container=0;" vertex="1" parent="1">
+        <mxCell id="g-clients" value="Zone A - Clients" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#2563eb;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#2563eb;container=0;dashed=1;dashPattern=8 6;" vertex="1" parent="1">
           <mxGeometry x="40" y="80" width="213.4" height="340.5" as="geometry" />
         </mxCell>
-        <mxCell id="g-platform" value="Zone B - Platform services" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#16a34a;strokeWidth=2;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#16a34a;container=0;" vertex="1" parent="1">
+        <mxCell id="g-platform" value="Zone B - Platform services" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#16a34a;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#16a34a;container=0;dashed=1;dashPattern=8 6;" vertex="1" parent="1">
           <mxGeometry x="345.4" y="80" width="750.3" height="340.5" as="geometry" />
         </mxCell>
-        <mxCell id="g-external" value="Zone C - External" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6b7280;strokeWidth=2;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#6b7280;container=0;" vertex="1" parent="1">
+        <mxCell id="g-external" value="Zone C - External" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6b7280;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#6b7280;container=0;dashed=1;dashPattern=8 6;" vertex="1" parent="1">
           <mxGeometry x="1201.7" y="80" width="254.7" height="340.5" as="geometry" />
         </mxCell>
-        <mxCell id="g-ops" value="Zone D - Operations" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#ea580c;strokeWidth=2;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#ea580c;container=0;" vertex="1" parent="1">
+        <mxCell id="g-ops" value="Zone D - Operations" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#ea580c;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#ea580c;container=0;dashed=1;dashPattern=8 6;" vertex="1" parent="1">
           <mxGeometry x="40" y="484.5" width="213.4" height="196.5" as="geometry" />
         </mxCell>
-        <mxCell id="g-data" value="Zone E - Data and messaging" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#7c3aed;strokeWidth=2;dashed=1;dashPattern=8 6;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#7c3aed;container=0;" vertex="1" parent="1">
+        <mxCell id="g-data" value="Zone E - Data and messaging" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#7c3aed;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=4;fontSize=15;fontColor=#7c3aed;container=0;dashed=1;dashPattern=8 6;" vertex="1" parent="1">
           <mxGeometry x="345.4" y="484.5" width="750.3" height="196.5" as="geometry" />
         </mxCell>
         <mxCell id="n-shopper" value="Shopper" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#e5e7eb;strokeColor=#6b7280;strokeWidth=2;fontSize=13;fontColor=#1e1e1e;spacingLeft=52;" vertex="1" parent="1">

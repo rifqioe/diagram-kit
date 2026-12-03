@@ -58,6 +58,17 @@ HLD: `zones` (id, label, color, row, col, cols, frame) + `nodes` (id, zone, labe
 
 HLD options: `jumps: arc|none` (line hops at crossings, default arc), `jump_size`, `orientation`.
 
+Dense, document-style HLDs (see `examples/family-wifi-hld.yaml`):
+- Node `desc:` adds a small description under a bold title. Write one line; it wraps to the box.
+- `rowspan` (nodes and child zones) next to `colspan`. A gateway or bus bar: `vertical: true, solid: true, rowspan: N`.
+- Nested zones: `parent: <zone id>` puts a zone in a cell of its parent's grid (with `row`/`col`/`colspan`/`rowspan`).
+  A box that holds boxes: a child zone with `fill: true` (solid, filled) plus `desc` and `align: center`.
+  A sub-group with only a caption: `frame: label`. Zone `note:` puts bold text at the right of the zone header.
+- Edges may point at a zone id: the arrow ends on the zone border.
+- `headers: [{label, zones: [ids], color}]`: dark bands above the zones (column titles).
+- `panels: [{title, text: [lines], color, weight, dashed}]`: text boxes under the diagram; `**bold**` runs in the text.
+- Quote YAML labels that contain a comma or colon inside `{...}`: `label: "PIN, Override"`.
+
 Colors: blue, green, orange, purple, gray, yellow, red. Themes: `-t default|mono|dark`.
 
 ## Rules of thumb

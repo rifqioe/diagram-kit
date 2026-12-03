@@ -1,0 +1,123 @@
+# A dense, document-style HLD: header bands, nested zones, boxes inside boxes, node descriptions,
+# vertical gateway bars, zone notes, edges to zones and text panels. All names are fictional.
+title: High Level Design - SafeNest Family Wi-Fi Platform
+subtitle: "Draft v2 for the CarrierCo family Wi-Fi tender. Items marked assumed are confirmed at clarification."
+columns: 4
+icons: none
+layout: {zone_gap_x: 46}
+
+headers:
+  - {label: Users, zones: [users]}
+  - {label: Channels, zones: [channels]}
+  - {label: Parental Control Platform (bidder), zones: [platform]}
+  - {label: CarrierCo Systems, zones: [carrier]}
+
+zones:
+  - {id: users, label: Users, frame: false, row: 0, col: 0}
+  - {id: channels, label: Channels, frame: false, row: 0, col: 1}
+  - {id: parent_ch, parent: channels, label: "Zone A - Parent device (existing app + new miniapp)", color: blue}
+  - {id: carrier_app, parent: parent_ch, label: "CarrierCo App (existing)", desc: "package purchase & payment, login & session",
+     color: blue, fill: true, align: center}
+  - {id: admin_ch, parent: channels, label: "Admin / Customer Care channel (new)", color: green}
+  - {id: child_ch, parent: channels, label: "Zone D - Child device (new Child App + SDK)", color: orange, cols: 2}
+  - {id: platform, label: "Zone C - Parental Control Platform (bidder scope, new)", note: "Cloud-hosted, local region",
+     color: green, cols: 5, row: 0, col: 2}
+  - {id: stores, parent: platform, label: "Data stores (tenant-scoped)", frame: label, color: purple, cols: 4, row: 4, col: 1,
+     colspan: 4}
+  - {id: external, parent: platform, label: "External platforms (third-party)", color: gray, cols: 4, row: 5, col: 1, colspan: 4}
+  - {id: carrier, label: "CarrierCo systems", frame: false, cols: 2, row: 0, col: 3}
+  - {id: integrate, parent: carrier, label: "Existing - integrate via ESB", color: blue, row: 0, col: 1}
+  - {id: direct, parent: carrier, label: "Direct (not via ESB)", color: blue, row: 1, col: 1}
+
+nodes:
+  - {id: parent, zone: users, label: "Parent\n(customer)", icon: none}
+  - {id: admin, zone: users, label: "Admin / Customer\nCare", icon: none}
+  - {id: child, zone: users, label: "Child\n(device user)", icon: none}
+
+  - {id: miniapp, zone: carrier_app, label: SafeNest Miniapp (parent dashboard), dashed: true, color: green,
+     desc: "pairing, policy, reports, location and alerts; the CarrierCo team integrates the screens (assumed)"}
+  - {id: portal, zone: admin_ch, label: Admin Interface (web portal), desc: "domain list management, care lookup, reports, RBAC, audit log"}
+  - {id: childapp, zone: child_ch, label: "Child App (Flutter, standalone)", colspan: 2, desc: "distributed on the app stores"}
+  - {id: sdk, zone: child_ch, label: Reusable SDK (native AAR / XCFramework), colspan: 2,
+     desc: "policy engine, sync client, API client, local rules cache, anti-tamper, offline queue"}
+  - {id: android, zone: child_ch, label: Native module - Android, desc: "Accessibility, VPN DNS filter, usage stats, location"}
+  - {id: ios, zone: child_ch, label: Native module - iOS, desc: "FamilyControls, ManagedSettings, DNS settings"}
+  - {id: localstore, zone: child_ch, label: Secure local store, colspan: 2, desc: "offline policy and domain rules, Keystore / Keychain"}
+  - {id: push_rx, zone: child_ch, label: "Push receiver: FCM / APNs", colspan: 2, desc: "wake-up, then pull the latest policy"}
+
+  - {id: gateway, zone: platform, label: "API GATEWAY / BACKEND API - TLS, JWT validation, rate limit, WAF",
+     vertical: true, solid: true, row: 0, col: 0, rowspan: 6}
+  - {id: policy, zone: platform, label: Policy Management, desc: "app, time, schedule and web policies, global vs parent precedence"}
+  - {id: subs, zone: platform, label: Subscription & Entitlement, desc: "package and device limit enforcement, lifecycle"}
+  - {id: pairing, zone: platform, label: Pairing & Device Registry, desc: "QR / pairing code, device status, add, remove, replace"}
+  - {id: identity, zone: platform, label: Parent Identity & Family, desc: "validates the app token, parent-child-device relations"}
+  - {id: lists, zone: platform, label: Blacklist / Whitelist, desc: "categories, manual / bulk / API import, versioning"}
+  - {id: sync, zone: platform, label: Real-Time Sync, desc: "self-hosted realtime listeners, delta sync, retry, offline queue"}
+  - {id: pin, zone: platform, label: "PIN, Override & Anti-Tamper", desc: "hashed PIN, timed parent override, tamper checks"}
+  - {id: reporting, zone: platform, label: Activity & Usage Reporting, desc: "screen time, app usage, blocked attempts, dashboards"}
+  - {id: location, zone: platform, label: Location & Device Status, desc: "last-known and on-demand location, geofence, battery"}
+  - {id: audit, zone: platform, label: Audit & Consent, desc: "parental consent, audit trail of pairing, policy and admin changes"}
+  - {id: alerts, zone: platform, label: Alert & Notification, desc: "parent alerts via SMS / push, child wake-up trigger"}
+  - {id: backoffice, zone: platform, label: Admin & Ops Backoffice, desc: "domain list admin, care lookup, reports, RBAC"}
+  - {id: monitoring, zone: platform, label: Monitoring & Observability, color: purple, desc: "Prometheus + Grafana, logs and metrics export"}
+  - {id: retention, zone: platform, label: Data Retention & Deletion, desc: "activity and location history kept 30 days, then purged"}
+  - {id: devtoken, zone: platform, label: Device Token & Attestation, desc: "device token at pairing, Play Integrity / App Attest"}
+  - {id: adapter, zone: platform, label: Integration Adapter, desc: "per-system adapters via the ESB, idempotent retry, mapping"}
+
+  - {id: pg, zone: stores, label: PostgreSQL, color: purple, icon: none, desc: "parent, child, device, entitlement, consent"}
+  - {id: domains, zone: stores, label: Policy & domain lists, color: purple, icon: none, desc: "versioned, categorised, delta to devices"}
+  - {id: activity, zone: stores, label: Activity store, color: purple, icon: none, desc: "events, usage and location history"}
+  - {id: redis, zone: stores, label: Redis, color: purple, icon: none, desc: "pairing codes, cache, queues"}
+
+  - {id: threat, zone: external, label: Domain DB / threat feeds, dashed: true, desc: "category and domain lists, licensed feed"}
+  - {id: firebase, zone: external, label: Firebase / Firestore, dashed: true, desc: "documented alternative, not selected"}
+  - {id: fcm, zone: external, label: "FCM (Android) / APNs (iOS)", desc: "wake-up trigger and alerts only, no personal data"}
+  - {id: stores_app, zone: external, label: Google Play / App Store, desc: "Child App distribution, review, entitlements"}
+
+  - {id: esb, zone: carrier, label: APIGW / ESB (CarrierCo), vertical: true, solid: true, color: red, row: 0, col: 0, rowspan: 2}
+  - {id: order, zone: integrate, label: Order Management, desc: "VAS ordering, paid subscription"}
+  - {id: fulfil, zone: integrate, label: Fulfilment, desc: "order fulfilment"}
+  - {id: subsdom, zone: integrate, label: Subscription Domain, desc: "subscription lifecycle"}
+  - {id: notify, zone: integrate, label: Notification Gateway, desc: "SMS, push notification"}
+  - {id: dns, zone: integrate, label: Network DNS Filter, desc: "existing network filter, category mapping reference only"}
+  - {id: crm, zone: integrate, label: CRM, desc: "subscriber profile and status"}
+  - {id: app_be, zone: direct, label: CarrierCo App backend, desc: "miniapp host and redirect"}
+  - {id: logs, zone: direct, label: SIEM, desc: "logs, metrics, alerts"}
+  - {id: settle, zone: direct, label: Settlement, desc: "revenue share"}
+
+edges:
+  - "parent->carrier_app"
+  - "admin->portal"
+  - "child->childapp"
+  - "carrier_app->gateway: app token (JWT)"
+  - "portal->gateway: admin API"
+  - "sdk->gateway: device API, token"
+  - {from: gateway, to: esb, arrow: both}
+  - {from: esb, to: integrate, arrow: both}
+  - {from: adapter, to: esb, arrow: both}
+  - {from: fcm, to: push_rx, label: wake-up push}
+  - {from: gateway, to: direct, arrow: both, label: direct}
+
+panels:
+  - title: Security controls and platform limits
+    color: gray
+    text:
+      - "**Parent:** the app token (JWT) is validated at the API gateway and by Parent Identity; sensitive actions (add device, location history, rules) need re-authorisation or a PIN."
+      - "**Child:** device token issued at pairing plus device attestation; local PIN stored hashed."
+      - "**Transport and keys:** TLS 1.2+ on every link; data encrypted at rest; per-tenant keys in a cloud KMS with rotation."
+      - "**Platform limits:** iOS screen-time data is opaque and push is not guaranteed; Android needs restricted-permission declarations."
+  - title: Design baseline and assumptions
+    color: yellow
+    weight: 1.3
+    text:
+      - "**Baseline:** 24,000 subscribers x 2 child devices = 48,000 devices in year 1; routine sync every 15 minutes (about 53 requests/s)."
+      - "**1. Parent channel:** the Miniapp lives inside the CarrierCo App; the bidder delivers the Parent API and the screens (assumed)."
+      - "**2. Real-time sync:** self-hosted, so child data stays in the region; FCM / APNs only carry a wake-up trigger."
+      - "**3. Retention:** activity and location history kept 30 days; storage sized for 90 days until confirmed."
+
+legend:
+  - {color: blue, label: "CarrierCo systems (existing, integrate)"}
+  - {color: green, label: "Platform / new components"}
+  - {color: orange, label: "Child App + SDK (new)"}
+  - {color: purple, label: "Data and observability"}
+  - {color: gray, label: "Third-party / external", dashed: true}

@@ -113,8 +113,12 @@ def _overlap_and_cross(p, q, other):
 
 
 class Router:
-    def __init__(self, nodes: dict, bounds: Rect, soft: list | None = None, zones: list | None = None):
+    def __init__(self, nodes: dict, bounds: Rect, soft: list | None = None, zones: list | None = None,
+                 containers: set | None = None):
+        """`containers`: ids in `nodes` that are zones used as edge endpoints. They are targets only, never obstacles."""
         self.nodes, self.bounds, self.soft, self.zones = nodes, bounds, soft or [], zones or []
+        self.containers = containers or set()
+        self.obstacles = {k: r for k, r in nodes.items() if k not in self.containers}
         self.done: list[Route] = []
 
     # ---- geometry of candidates
@@ -185,7 +189,7 @@ class Router:
 
     def _hits(self, pts, ea, eb):
         hit = []
-        for nid, r in self.nodes.items():
+        for nid, r in self.obstacles.items():
             m = -1.0 if nid in (ea, eb) else NODE_MARGIN
             if any(seg_hits(p, q, r, m) for p, q in segs(pts)):
                 hit.append(nid)
@@ -198,7 +202,7 @@ class Router:
             for r in self.soft:
                 if seg_hits(p, q, r, 0):
                     s += 150
-            for nid, r in self.nodes.items():  # prefer breathing room around other boxes
+            for nid, r in self.obstacles.items():  # prefer breathing room around other boxes
                 if nid not in (ea, eb) and seg_hits(p, q, r, SOFT_MARGIN):
                     s += 90
             for z in self.zones:  # avoid hugging a zone border
@@ -428,7 +432,7 @@ class Router:
                 need = lw + 8 if horiz else lh + 8
                 if seglen < need:
                     s += 300 + (need - seglen)
-                s += 1000 * sum(1 for r in self.nodes.values() if _rect_overlap(box, r, 2))
+                s += 1000 * sum(1 for r in self.obstacles.values() if _rect_overlap(box, r, 2))
                 s += 1000 * sum(1 for b in taken if _rect_overlap(box, b, 2))
                 s += 120 * sum(1 for a, b in others if seg_hits(a, b, box, 0))
                 s += 40 * sum(1 for j, (a, b) in enumerate(segs(rt.pts)) if j != i and seg_hits(a, b, box, 0))

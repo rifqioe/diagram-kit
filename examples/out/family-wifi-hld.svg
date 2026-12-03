@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2602" height="1203" viewBox="0 0 2602 1203">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="ah0" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#444444"/></marker></defs>
+<rect x="258.0" y="120.0" width="558.0" height="217.2" rx="10" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="8 5"/>
+<rect x="278.0" y="158.0" width="518.0" height="159.2" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="258.0" y="361.2" width="558.0" height="127.8" rx="10" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="8 5"/>
+<rect x="258.0" y="513.0" width="558.0" height="475.2" rx="10" fill="none" stroke="#ea580c" stroke-width="1" stroke-dasharray="8 5"/>
+<rect x="908.0" y="120.0" width="1214.2" height="868.2" rx="10" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="8 5"/>
+<rect x="1016.2" y="806.9" width="1086.0" height="161.3" rx="10" fill="none" stroke="#6b7280" stroke-width="1" stroke-dasharray="8 5"/>
+<rect x="2288.5" y="120.0" width="274.0" height="527.8" rx="10" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="8 5"/>
+<rect x="2288.5" y="671.8" width="274.0" height="274.0" rx="10" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="8 5"/>
+<polyline points="180.0,151.2 229.0,151.2 229.0,237.6 278.0,237.6" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)"/>
+<polyline points="180.0,237.8 229.0,237.8 229.0,434.1 278.0,434.1" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)"/>
+<polyline points="180.0,324.2 215.0,324.2 215.0,579.0 278.0,579.0" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)"/>
+<polyline points="796.0,184.0 928.0,184.0" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)"/>
+<polyline points="796.0,434.1 862.0,434.1 862.0,563.1 928.0,563.1" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)"/>
+<polyline points="796.0,665.9 862.0,665.9 862.0,942.2 928.0,942.2" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)"/>
+<polyline points="936.4,968.2 936.4,1008.2 2219.4,1008.2 2219.4,945.8" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)" marker-start="url(#ah0)"/>
+<polyline points="2238.5,458.4 2288.5,458.4" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)" marker-start="url(#ah0)"/>
+<polyline points="2102.2,573.6 2200.2,573.6" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)" marker-start="url(#ah0)"/>
+<polyline points="1679.1,948.3 1679.1,1008.2 537.0,1008.2 537.0,968.2" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)"/>
+<polyline points="957.8,968.2 957.8,1008.2 2425.5,1008.2 2425.5,945.8" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#ah0)" marker-start="url(#ah0)"/>
+<rect x="40.0" y="120.0" width="140.0" height="62.5" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text y="147.3" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle"><tspan x="110.0" dy="0.0">Parent</tspan><tspan x="110.0" dy="16.2">(customer)</tspan></text>
+<rect x="40.0" y="206.5" width="140.0" height="62.5" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text y="233.8" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle"><tspan x="110.0" dy="0.0">Admin / Customer</tspan><tspan x="110.0" dy="16.2">Care</tspan></text>
+<rect x="40.0" y="293.0" width="140.0" height="62.5" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text y="320.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle"><tspan x="110.0" dy="0.0">Child</tspan><tspan x="110.0" dy="16.2">(device user)</tspan></text>
+<rect x="298.0" y="213.8" width="478.0" height="83.5" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="8 5"/>
+<text y="237.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="537.0" dy="0.0">SafeNest Miniapp (parent dashboard)</tspan></text>
+<text y="255.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="537.0" dy="0.0">pairing, policy, reports, location and alerts; the</tspan><tspan x="537.0" dy="13.8">CarrierCo team integrates the screens</tspan><tspan x="537.0" dy="13.8">(assumed)</tspan></text>
+<rect x="278.0" y="399.2" width="518.0" height="69.8" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="422.6" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="537.0" dy="0.0">Admin Interface (web portal)</tspan></text>
+<text y="440.9" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="537.0" dy="0.0">domain list management, care lookup,</tspan><tspan x="537.0" dy="13.8">reports, RBAC, audit log</tspan></text>
+<rect x="278.0" y="551.0" width="518.0" height="56.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text y="574.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="537.0" dy="0.0">Child App (Flutter, standalone)</tspan></text>
+<text y="592.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="537.0" dy="0.0">distributed on the app stores</tspan></text>
+<rect x="278.0" y="631.0" width="518.0" height="69.8" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text y="654.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="537.0" dy="0.0">Reusable SDK (native AAR / XCFramework)</tspan></text>
+<text y="672.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="537.0" dy="0.0">policy engine, sync client, API client, local rules cache,</tspan><tspan x="537.0" dy="13.8">anti-tamper, offline queue</tspan></text>
+<rect x="278.0" y="724.8" width="234.0" height="69.8" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text y="748.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="395.0" dy="0.0">Native module - Android</tspan></text>
+<text y="766.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="395.0" dy="0.0">Accessibility, VPN DNS filter, usage stats,</tspan><tspan x="395.0" dy="13.8">location</tspan></text>
+<rect x="562.0" y="724.8" width="234.0" height="69.8" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text y="748.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="679.0" dy="0.0">Native module - iOS</tspan></text>
+<text y="766.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="679.0" dy="0.0">FamilyControls, ManagedSettings, DNS</tspan><tspan x="679.0" dy="13.8">settings</tspan></text>
+<rect x="278.0" y="818.5" width="518.0" height="69.8" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text y="841.9" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="537.0" dy="0.0">Secure local store</tspan></text>
+<text y="860.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="537.0" dy="0.0">offline policy and domain rules, Keystore /</tspan><tspan x="537.0" dy="13.8">Keychain</tspan></text>
+<rect x="278.0" y="912.2" width="518.0" height="56.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text y="935.6" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="537.0" dy="0.0">Push receiver: FCM / APNs</tspan></text>
+<text y="954.0" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="537.0" dy="0.0">wake-up, then pull the latest policy</tspan></text>
+<rect x="928.0" y="158.0" width="38.2" height="810.2" rx="10" fill="#16a34a" stroke="#16a34a" stroke-width="1.5"/>
+<text y="567.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" transform="rotate(270.0 947.1 563.1)"><tspan x="947.1" dy="0.0">API GATEWAY / BACKEND API - TLS, JWT validation, rate limit, WAF</tspan></text>
+<rect x="1016.2" y="158.0" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="198.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1133.2" dy="0.0">Policy Management</tspan></text>
+<text y="216.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1133.2" dy="0.0">app, time, schedule and web policies,</tspan><tspan x="1133.2" dy="13.8">global vs parent precedence</tspan></text>
+<rect x="1300.2" y="158.0" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="198.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1417.2" dy="0.0">Subscription &amp; Entitlement</tspan></text>
+<text y="216.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1417.2" dy="0.0">package and device limit enforcement,</tspan><tspan x="1417.2" dy="13.8">lifecycle</tspan></text>
+<rect x="1584.2" y="158.0" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="198.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1701.2" dy="0.0">Pairing &amp; Device Registry</tspan></text>
+<text y="216.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1701.2" dy="0.0">QR / pairing code, device status, add,</tspan><tspan x="1701.2" dy="13.8">remove, replace</tspan></text>
+<rect x="1868.2" y="158.0" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="198.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1985.2" dy="0.0">Parent Identity &amp; Family</tspan></text>
+<text y="216.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1985.2" dy="0.0">validates the app token,</tspan><tspan x="1985.2" dy="13.8">parent-child-device relations</tspan></text>
+<rect x="1016.2" y="285.3" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="325.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1133.2" dy="0.0">Blacklist / Whitelist</tspan></text>
+<text y="343.8" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1133.2" dy="0.0">categories, manual / bulk / API import,</tspan><tspan x="1133.2" dy="13.8">versioning</tspan></text>
+<rect x="1300.2" y="285.3" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="325.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1417.2" dy="0.0">Real-Time Sync</tspan></text>
+<text y="343.8" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1417.2" dy="0.0">self-hosted realtime listeners, delta sync,</tspan><tspan x="1417.2" dy="13.8">retry, offline queue</tspan></text>
+<rect x="1584.2" y="285.3" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="325.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1701.2" dy="0.0">PIN, Override &amp; Anti-Tamper</tspan></text>
+<text y="343.8" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1701.2" dy="0.0">hashed PIN, timed parent override, tamper</tspan><tspan x="1701.2" dy="13.8">checks</tspan></text>
+<rect x="1868.2" y="285.3" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="325.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1985.2" dy="0.0">Activity &amp; Usage Reporting</tspan></text>
+<text y="343.8" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1985.2" dy="0.0">screen time, app usage, blocked attempts,</tspan><tspan x="1985.2" dy="13.8">dashboards</tspan></text>
+<rect x="1016.2" y="412.7" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="452.8" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1133.2" dy="0.0">Location &amp; Device Status</tspan></text>
+<text y="471.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1133.2" dy="0.0">last-known and on-demand location,</tspan><tspan x="1133.2" dy="13.8">geofence, battery</tspan></text>
+<rect x="1300.2" y="412.7" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="452.8" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1417.2" dy="0.0">Audit &amp; Consent</tspan></text>
+<text y="471.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1417.2" dy="0.0">parental consent, audit trail of pairing,</tspan><tspan x="1417.2" dy="13.8">policy and admin changes</tspan></text>
+<rect x="1584.2" y="412.7" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="452.8" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1701.2" dy="0.0">Alert &amp; Notification</tspan></text>
+<text y="471.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1701.2" dy="0.0">parent alerts via SMS / push, child</tspan><tspan x="1701.2" dy="13.8">wake-up trigger</tspan></text>
+<rect x="1868.2" y="412.7" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="452.8" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1985.2" dy="0.0">Admin &amp; Ops Backoffice</tspan></text>
+<text y="471.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1985.2" dy="0.0">domain list admin, care lookup, reports,</tspan><tspan x="1985.2" dy="13.8">RBAC</tspan></text>
+<rect x="1016.2" y="540.0" width="234.0" height="103.3" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text y="580.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1133.2" dy="0.0">Monitoring &amp; Observability</tspan></text>
+<text y="598.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1133.2" dy="0.0">Prometheus + Grafana, logs and metrics</tspan><tspan x="1133.2" dy="13.8">export</tspan></text>
+<rect x="1300.2" y="540.0" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="580.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1417.2" dy="0.0">Data Retention &amp; Deletion</tspan></text>
+<text y="598.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1417.2" dy="0.0">activity and location history kept 30 days,</tspan><tspan x="1417.2" dy="13.8">then purged</tspan></text>
+<rect x="1584.2" y="540.0" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="580.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1701.2" dy="0.0">Device Token &amp; Attestation</tspan></text>
+<text y="598.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1701.2" dy="0.0">device token at pairing, Play Integrity / App</tspan><tspan x="1701.2" dy="13.8">Attest</tspan></text>
+<rect x="1868.2" y="540.0" width="234.0" height="103.3" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text y="580.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1985.2" dy="0.0">Integration Adapter</tspan></text>
+<text y="598.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1985.2" dy="0.0">per-system adapters via the ESB,</tspan><tspan x="1985.2" dy="13.8">idempotent retry, mapping</tspan></text>
+<rect x="1016.2" y="693.3" width="262.0" height="56.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text y="716.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1147.3" dy="0.0">PostgreSQL</tspan></text>
+<text y="735.0" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1147.3" dy="0.0">parent, child, device, entitlement, consent</tspan></text>
+<rect x="1328.3" y="693.3" width="250.9" height="56.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text y="716.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1453.7" dy="0.0">Policy &amp; domain lists</tspan></text>
+<text y="735.0" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1453.7" dy="0.0">versioned, categorised, delta to devices</tspan></text>
+<rect x="1629.2" y="693.3" width="223.9" height="56.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text y="716.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1741.1" dy="0.0">Activity store</tspan></text>
+<text y="735.0" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1741.1" dy="0.0">events, usage and location history</tspan></text>
+<rect x="1903.0" y="693.3" width="199.2" height="56.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text y="716.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2002.6" dy="0.0">Redis</tspan></text>
+<text y="735.0" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2002.6" dy="0.0">pairing codes, cache, queues</tspan></text>
+<rect x="1036.2" y="844.9" width="221.6" height="103.3" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="8 5"/>
+<text y="891.9" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1147.0" dy="0.0">Domain DB / threat feeds</tspan></text>
+<text y="910.3" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1147.0" dy="0.0">category and domain lists, licensed feed</tspan></text>
+<rect x="1307.8" y="844.9" width="203.5" height="103.3" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="8 5"/>
+<text y="891.9" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1409.6" dy="0.0">Firebase / Firestore</tspan></text>
+<text y="910.3" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1409.6" dy="0.0">documented alternative, not selected</tspan></text>
+<rect x="1561.4" y="844.9" width="235.4" height="103.3" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text y="885.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1679.1" dy="0.0">FCM (Android) / APNs (iOS)</tspan></text>
+<text y="903.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1679.1" dy="0.0">wake-up trigger and alerts only, no</tspan><tspan x="1679.1" dy="13.8">personal data</tspan></text>
+<rect x="1846.8" y="844.9" width="235.4" height="103.3" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text y="885.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1964.5" dy="0.0">Google Play / App Store</tspan></text>
+<text y="903.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="1964.5" dy="0.0">Child App distribution, review,</tspan><tspan x="1964.5" dy="13.8">entitlements</tspan></text>
+<rect x="2200.2" y="120.0" width="38.2" height="825.8" rx="10" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"/>
+<text y="537.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" transform="rotate(270.0 2219.4 532.9)"><tspan x="2219.4" dy="0.0">APIGW / ESB (CarrierCo)</tspan></text>
+<rect x="2308.5" y="158.0" width="234.0" height="56.0" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text y="181.3" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2425.5" dy="0.0">Order Management</tspan></text>
+<text y="199.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2425.5" dy="0.0">VAS ordering, paid subscription</tspan></text>
+<rect x="2308.5" y="238.0" width="234.0" height="56.0" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text y="261.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2425.5" dy="0.0">Fulfilment</tspan></text>
+<text y="279.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2425.5" dy="0.0">order fulfilment</tspan></text>
+<rect x="2308.5" y="318.0" width="234.0" height="56.0" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text y="341.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2425.5" dy="0.0">Subscription Domain</tspan></text>
+<text y="359.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2425.5" dy="0.0">subscription lifecycle</tspan></text>
+<rect x="2308.5" y="398.0" width="234.0" height="56.0" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text y="421.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2425.5" dy="0.0">Notification Gateway</tspan></text>
+<text y="439.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2425.5" dy="0.0">SMS, push notification</tspan></text>
+<rect x="2308.5" y="478.0" width="234.0" height="69.8" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text y="501.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2425.5" dy="0.0">Network DNS Filter</tspan></text>
+<text y="519.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2425.5" dy="0.0">existing network filter, category mapping</tspan><tspan x="2425.5" dy="13.8">reference only</tspan></text>
+<rect x="2308.5" y="571.8" width="234.0" height="56.0" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text y="595.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2425.5" dy="0.0">CRM</tspan></text>
+<text y="613.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2425.5" dy="0.0">subscriber profile and status</tspan></text>
+<rect x="2308.5" y="709.8" width="234.0" height="56.0" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text y="733.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2425.5" dy="0.0">CarrierCo App backend</tspan></text>
+<text y="751.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2425.5" dy="0.0">miniapp host and redirect</tspan></text>
+<rect x="2308.5" y="789.8" width="234.0" height="56.0" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text y="813.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2425.5" dy="0.0">SIEM</tspan></text>
+<text y="831.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2425.5" dy="0.0">logs, metrics, alerts</tspan></text>
+<rect x="2308.5" y="869.8" width="234.0" height="56.0" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text y="893.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="2425.5" dy="0.0">Settlement</tspan></text>
+<text y="911.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="2425.5" dy="0.0">revenue share</tspan></text>
+<rect x="40.0" y="80.0" width="140.0" height="26.0" rx="10" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.5"/>
+<text y="97.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold"><tspan x="110.0" dy="0.0">Users</tspan></text>
+<rect x="258.0" y="80.0" width="558.0" height="26.0" rx="10" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.5"/>
+<text y="97.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold"><tspan x="537.0" dy="0.0">Channels</tspan></text>
+<rect x="908.0" y="80.0" width="1214.2" height="26.0" rx="10" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.5"/>
+<text y="97.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold"><tspan x="1515.1" dy="0.0">Parental Control Platform (bidder)</tspan></text>
+<rect x="2200.2" y="80.0" width="362.2" height="26.0" rx="10" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.5"/>
+<text y="97.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold"><tspan x="2381.4" dy="0.0">CarrierCo Systems</tspan></text>
+<rect x="40.0" y="1032.2" width="1086.3" height="110.5" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+<rect x="1150.3" y="1032.2" width="1412.2" height="110.5" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1"/>
+<rect x="40.0" y="1158.8" width="40.0" height="24.0" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="339.2" y="1158.8" width="40.0" height="24.0" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="581.0" y="1158.8" width="40.0" height="24.0" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<rect x="799.2" y="1158.8" width="40.0" height="24.0" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="1013.1" y="1158.8" width="40.0" height="24.0" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="8 5"/>
+<text y="142.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#2563eb" text-anchor="start"><tspan x="272.0" dy="0.0">Zone A - Parent device (existing app + new miniapp)</tspan></text>
+<text y="180.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold"><tspan x="537.0" dy="0.0">CarrierCo App (existing)</tspan></text>
+<text y="198.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#555555" text-anchor="middle"><tspan x="537.0" dy="0.0">package purchase &amp; payment, login &amp; session</tspan></text>
+<text y="383.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#16a34a" text-anchor="start"><tspan x="272.0" dy="0.0">Admin / Customer Care channel (new)</tspan></text>
+<text y="535.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#ea580c" text-anchor="start"><tspan x="272.0" dy="0.0">Zone D - Child device (new Child App + SDK)</tspan></text>
+<text y="142.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#16a34a" text-anchor="start"><tspan x="922.0" dy="0.0">Zone C - Parental Control Platform (bidder scope, new)</tspan></text>
+<text y="141.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#16a34a" text-anchor="end" font-weight="bold"><tspan x="2108.2" dy="0.0">Cloud-hosted, local region</tspan></text>
+<text y="689.6" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#7c3aed" text-anchor="start"><tspan x="1016.2" dy="0.0">Data stores (tenant-scoped)</tspan></text>
+<text y="829.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#6b7280" text-anchor="start"><tspan x="1030.2" dy="0.0">External platforms (third-party)</tspan></text>
+<text y="142.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#2563eb" text-anchor="start"><tspan x="2302.5" dy="0.0">Existing - integrate via ESB</tspan></text>
+<text y="694.0" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="15" fill="#2563eb" text-anchor="start"><tspan x="2302.5" dy="0.0">Direct (not via ESB)</tspan></text>
+<rect x="816.8" y="175.0" width="90.4" height="18.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text y="186.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#222222" text-anchor="middle"><tspan x="862.0" dy="0.0">app token (JWT)</tspan></text>
+<rect x="831.5" y="489.6" width="60.9" height="18.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text y="501.1" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#222222" text-anchor="middle"><tspan x="862.0" dy="0.0">admin API</tspan></text>
+<rect x="814.1" y="795.0" width="95.8" height="18.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text y="806.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#222222" text-anchor="middle"><tspan x="862.0" dy="0.0">device API, token</tspan></text>
+<rect x="1639.2" y="969.2" width="79.8" height="18.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text y="980.7" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#222222" text-anchor="middle"><tspan x="1679.1" dy="0.0">wake-up push</tspan></text>
+<rect x="2407.0" y="968.0" width="37.1" height="18.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text y="979.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#222222" text-anchor="middle"><tspan x="2425.5" dy="0.0">direct</tspan></text>
+<text y="1059.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="14" fill="#6b7280" text-anchor="start" font-weight="bold"><tspan x="56.0" dy="0.0">Security controls and platform limits</tspan></text>
+<text y="1082.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#1e1e1e" text-anchor="start"><tspan x="56.0" dy="0.0"><tspan font-weight="bold">Parent:</tspan> the app token (JWT) is validated at the API gateway and by Parent Identity; sensitive actions (add device, location history, rules) need re-authorisation or a PIN.</tspan><tspan x="56.0" dy="13.8"><tspan font-weight="bold">Child:</tspan> device token issued at pairing plus device attestation; local PIN stored hashed.</tspan><tspan x="56.0" dy="13.8"><tspan font-weight="bold">Transport and keys:</tspan> TLS 1.2+ on every link; data encrypted at rest; per-tenant keys in a cloud KMS with rotation.</tspan><tspan x="56.0" dy="13.8"><tspan font-weight="bold">Platform limits:</tspan> iOS screen-time data is opaque and push is not guaranteed; Android needs restricted-permission declarations.</tspan></text>
+<text y="1059.5" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="14" fill="#ca8a04" text-anchor="start" font-weight="bold"><tspan x="1166.3" dy="0.0">Design baseline and assumptions</tspan></text>
+<text y="1082.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="11" fill="#1e1e1e" text-anchor="start"><tspan x="1166.3" dy="0.0"><tspan font-weight="bold">Baseline:</tspan> 24,000 subscribers x 2 child devices = 48,000 devices in year 1; routine sync every 15 minutes (about 53 requests/s).</tspan><tspan x="1166.3" dy="13.8"><tspan font-weight="bold">1. Parent channel:</tspan> the Miniapp lives inside the CarrierCo App; the bidder delivers the Parent API and the screens (assumed).</tspan><tspan x="1166.3" dy="13.8"><tspan font-weight="bold">2. Real-time sync:</tspan> self-hosted, so child data stays in the region; FCM / APNs only carry a wake-up trigger.</tspan><tspan x="1166.3" dy="13.8"><tspan font-weight="bold">3. Retention:</tspan> activity and location history kept 30 days; storage sized for 90 days until confirmed.</tspan></text>
+<text y="1173.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1e1e1e" text-anchor="start"><tspan x="90.0" dy="0.0">CarrierCo systems (existing, integrate)</tspan></text>
+<text y="1173.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1e1e1e" text-anchor="start"><tspan x="389.2" dy="0.0">Platform / new components</tspan></text>
+<text y="1173.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1e1e1e" text-anchor="start"><tspan x="631.0" dy="0.0">Child App + SDK (new)</tspan></text>
+<text y="1173.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1e1e1e" text-anchor="start"><tspan x="849.2" dy="0.0">Data and observability</tspan></text>
+<text y="1173.2" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#1e1e1e" text-anchor="start"><tspan x="1063.1" dy="0.0">Third-party / external</tspan></text>
+<text y="28.9" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="22" fill="#1e1e1e" text-anchor="middle"><tspan x="1301.2" dy="0.0">High Level Design - SafeNest Family Wi-Fi Platform</tspan></text>
+<text y="53.4" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="12" fill="#555555" text-anchor="middle"><tspan x="1301.2" dy="0.0">Draft v2 for the CarrierCo family Wi-Fi tender. Items marked assumed are confirmed at clarification.</tspan></text>
+</svg>
