@@ -10,7 +10,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.9", "3.12"]
+        python: ["3.10", "3.12"]
+        include:
+          - {os: windows-latest, python: "3.9"}   # oldest supported; gets the older resvg-py
     runs-on: ${{ matrix.os }}
     env:
       DIAGRAMKIT_OFFLINE: "1"   # no logo downloads: renders are the same on every run

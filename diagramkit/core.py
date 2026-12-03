@@ -305,7 +305,10 @@ def svg_to_png(svg: str, out_path: str | Path, scale: float = 2.0, bg: str = "#f
     try:
         import resvg_py  # type: ignore
 
-        png = resvg_py.svg_to_bytes(svg_string=svg, zoom=scale, background=bg)
+        try:
+            png = resvg_py.svg_to_bytes(svg_string=svg, zoom=scale, background=bg)
+        except TypeError:  # older resvg-py (the last one for Python 3.9) takes an integer zoom only
+            png = resvg_py.svg_to_bytes(svg_string=svg, zoom=max(1, round(scale)), background=bg)
         Path(out_path).write_bytes(bytes(png))
         return "resvg"
     except Exception as ex:  # noqa: BLE001
