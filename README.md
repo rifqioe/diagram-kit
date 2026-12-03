@@ -29,7 +29,9 @@ On Windows, if `claude` is not recognized, use `& "$HOME\.local\bin\claude.exe"`
 
 Claude apps (claude.ai, desktop): Customize > Plugins > Add > Add marketplace, enter `rifqioe/claude-skills`, then install `diagram-kit`.
 
-The skill runs the Python CLI below, so Claude installs the package with pip the first time it is used.
+The skill runs the Python code in this repo straight from the plugin folder (`python run.py ...`). It only needs Python 3.9+.
+On first use Claude runs `run.py doctor`, which lists what is missing (PyYAML for YAML specs, `resvg-py` for PNG) and the one
+`pip install --user` line that fixes it. JSON specs and the `.excalidraw`, `.svg` and `.drawio` outputs work with plain Python.
 
 ### Python package
 
@@ -51,6 +53,8 @@ diagramkit drawio some.excalidraw                  # convert any diagramkit .exc
 diagramkit hld spec.yaml -o out/ -r portrait       # lay out for a portrait page (or -r landscape)
 diagramkit convert out/x.excalidraw portrait       # re-lay out an existing diagramkit file (landscape <-> portrait)
 diagramkit icons                                   # list built-in icons
+diagramkit doctor                                  # check PyYAML, PNG renderer and fonts; prints the fix
+python run.py hld spec.yaml -o out/                # same CLI from a clone, without pip install
 ```
 
 Options for `seq` and `hld`: `-r landscape|portrait|auto`, `-n NAME`, `-f excalidraw,svg,png,drawio`, `-t default|mono|dark`, `--scale 2`, `--strict`

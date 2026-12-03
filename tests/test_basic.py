@@ -254,3 +254,48 @@ def test_hld_gutter_grows_with_edge_count():
         return g["g-r"]["x"] - (g["g-l"]["x"] + g["g-l"]["width"])
 
     assert gap(6) > gap(1) + 40  # six diagonal edges need more room than one
+
+
+ROOT = Path(__file__).parent.parent
+
+
+def test_plugin_skill_and_package_agree():
+    import re
+
+    from diagramkit import __version__
+
+    plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert re.search(r"^name: (.+)$", skill, re.M).group(1).strip() == plugin["name"]
+    assert plugin["version"] == __version__
+    assert f'version = "{__version__}"' in pyproject
+
+
+def test_yaml_missing_gives_clear_error(monkeypatch, tmp_path):
+    import builtins
+
+    real = builtins.__import__
+    monkeypatch.setattr(builtins, "__import__",
+                        lambda n, *a, **k: (_ for _ in ()).throw(ImportError(n)) if n == "yaml" else real(n, *a, **k))
+    with pytest.raises(SpecError, match="PyYAML"):
+        load_spec(EX / "login-sequence.yaml")
+    assert load_spec(EX / "checkout-sequence.json")
+
+
+def test_doctor_runs(capsys):
+    from diagramkit.cli import main
+
+    assert main(["doctor"]) == 0
+    out = capsys.readouterr().out
+    assert "pyyaml" in out and "png" in out
+
+
+def test_run_py_works_without_install(tmp_path):
+    import subprocess
+    import sys
+
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "run.py"), "seq", str(EX / "checkout-sequence.json"),
+                        "-o", str(tmp_path), "-f", "excalidraw,svg,drawio"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert (tmp_path / "checkout-sequence.drawio").is_file()

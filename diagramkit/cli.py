@@ -63,6 +63,12 @@ def _icons(a) -> int:
     return 0
 
 
+def _doctor(a) -> int:
+    from .doctor import run
+
+    return run()
+
+
 def _drawio(a) -> int:
     from . import drawio
 
@@ -103,6 +109,7 @@ def main(argv=None) -> int:
     p.add_argument("--scale", type=float, default=2.0)
     p.add_argument("--strict", action="store_true")
     sub.add_parser("icons", help="list builtin icons")
+    sub.add_parser("doctor", help="check what is installed (PyYAML, PNG renderer, fonts) and how to fix what is missing")
     p = sub.add_parser("drawio", help="convert .excalidraw file(s) to .drawio")
     p.add_argument("files", nargs="+")
     p.add_argument("-o", "--output", help="output path (single input only)")
@@ -114,6 +121,8 @@ def main(argv=None) -> int:
             return _convert(a)
         if a.cmd == "icons":
             return _icons(a)
+        if a.cmd == "doctor":
+            return _doctor(a)
         return _render(a.cmd, a)
     except SpecError as ex:
         print(f"error: {ex}", file=sys.stderr)

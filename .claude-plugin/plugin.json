@@ -1,6 +1,6 @@
 {
   "name": "diagram-kit",
-  "version": "1.0.0",
+  "version": "0.4.0",
   "description": "Generate sequence diagrams and HLD / architecture diagrams from a JSON or YAML spec, output as .excalidraw, .svg, .png and .drawio. Use when the user asks for a sequence diagram, flow between services, HLD, architecture diagram, or a draw.io / Excalidraw file from a description.",
   "author": {
     "name": "rifqioe",

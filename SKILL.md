@@ -1,12 +1,29 @@
 ---
-name: diagramkit
+name: diagram-kit
 description: Generate sequence diagrams and HLD / architecture diagrams from a JSON or YAML spec, output as .excalidraw, .svg, .png and .drawio. Use when the user asks for a sequence diagram, flow between services, HLD, architecture diagram, or a draw.io / Excalidraw file from a description.
 ---
 
 # diagramkit
 
-CLI: `diagramkit seq|hld spec.yaml -o out/` and `diagramkit drawio file.excalidraw`.
-Install once: `pip install <this skill's base directory>` (the folder that holds this SKILL.md; when installed as a plugin it sits in the plugin cache). Or run `python -m diagramkit` from that folder with the deps installed.
+## Setup (first use in a session)
+
+No install of the package is needed. Run it from this skill's base directory (the folder that holds this SKILL.md):
+
+```bash
+python "<skill dir>/run.py" doctor
+```
+
+Below, `diagramkit` means `python "<skill dir>/run.py"` (or plain `diagramkit` if `diagramkit --version` works).
+
+- `doctor` prints what works and one `pip install --user ...` line for anything missing. Run that line once, with the
+  user's OK if installing is not clearly fine in this environment. Do not `pip install` the skill folder itself.
+- Missing PyYAML: write the spec as `.json` instead (same keys). It needs nothing beyond Python.
+- Missing PNG renderer: `.excalidraw`, `.svg` and `.drawio` are still written; look at the SVG instead and tell the user
+  the PNG was skipped.
+- No Python at all: say so, and give the spec file so the user can render it later.
+
+Commands: `seq` and `hld` render a spec, `convert` flips a rendered file, `drawio` converts an `.excalidraw`,
+`icons` lists built-in icons, `doctor` checks the setup.
 
 ## Workflow
 
@@ -49,4 +66,4 @@ Colors: blue, green, orange, purple, gray, yellow, red. Themes: `-t default|mono
 - One role per color (e.g. blue = existing, green = new, purple = data, orange = devices/clients, gray = external).
 - Keep labels short (2-4 words) on edges; put detail in notes (sequence) or node text (HLD).
 - Icons are automatic (see Defaults). To override: `icon: builtin:<name>` (see `diagramkit icons`) for generic pictograms. Real logos: `icon: path/to/logo.svg` or a URL; `examples/logos/` has five sample logos (see NOTICE.md). Do not bundle new brand logos into the package without the user's say-so.
-- PNG needs `resvg-py` (installed with the package) or `cairosvg`.
+- PNG needs `resvg-py` or `cairosvg` (`doctor` says which is missing).

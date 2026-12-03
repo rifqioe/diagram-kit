@@ -375,9 +375,14 @@ def load_spec(path: str | Path) -> dict:
         if p.suffix.lower() == ".json":
             spec = json.loads(text)
         else:
-            import yaml
-
+            try:
+                import yaml
+            except ImportError:
+                raise SpecError(f"{p}: reading YAML needs PyYAML (pip install --user pyyaml), "
+                                "or write the spec as .json, which needs nothing extra") from None
             spec = yaml.safe_load(text)
+    except SpecError:
+        raise
     except Exception as ex:  # noqa: BLE001
         raise SpecError(f"cannot parse {p}: {ex}") from ex
     if not isinstance(spec, dict):
