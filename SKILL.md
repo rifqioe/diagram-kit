@@ -6,7 +6,7 @@ description: Generate sequence diagrams and HLD / architecture diagrams from a J
 # diagramkit
 
 CLI: `diagramkit seq|hld spec.yaml -o out/` and `diagramkit drawio file.excalidraw`.
-Install once: `pip install <path to this repo>` (or `python -m diagramkit` from the repo root with deps installed).
+Install once: `pip install <this skill's base directory>` (the folder that holds this SKILL.md; when installed as a plugin it sits in the plugin cache). Or run `python -m diagramkit` from that folder with the deps installed.
 
 ## Workflow
 

@@ -14,6 +14,25 @@ One spec in, four files out: **`.excalidraw`**, **`.svg`**, **`.png`**, **`.draw
 
 ## Install
 
+### As a Claude skill (marketplace)
+
+This skill is in the [claude-skills](https://github.com/rifqioe/claude-skills) marketplace.
+
+From a terminal (PowerShell, Terminal, bash), for Claude Code and the desktop app's Code tab:
+
+```bash
+claude plugin marketplace add rifqioe/claude-skills
+claude plugin install diagram-kit@claude-skills
+```
+
+On Windows, if `claude` is not recognized, use `& "$HOME\.local\bin\claude.exe"` instead of `claude`. Inside a Claude Code session in the terminal, the same works as `/plugin marketplace add rifqioe/claude-skills` and `/plugin install diagram-kit@claude-skills`. More detail: [claude-skills install guide](https://github.com/rifqioe/claude-skills#install).
+
+Claude apps (claude.ai, desktop): Customize > Plugins > Add > Add marketplace, enter `rifqioe/claude-skills`, then install `diagram-kit`.
+
+The skill runs the Python CLI below, so Claude installs the package with pip the first time it is used.
+
+### Python package
+
 ```bash
 pip install .            # from a clone; installs PyYAML + resvg-py (PNG renderer, prebuilt wheels)
 pip install ".[cairo]"   # optional: cairosvg as alternative PNG backend (needs the Cairo library)
